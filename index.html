@@ -8,49 +8,64 @@
 <link rel="icon" href="images/logo.svg" type="image/svg+xml">
 <style>
   @font-face { font-family: "Noto Sans"; src: url("fonts/NotoSans.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62.5% 100%; font-display: swap; }
-  :root { --bg: #111513; --panel: #161c18; --line: #303b33; --text: #eef1ec; --muted: #b0bbb2; --green: #29d780; }
+  @font-face { font-family: "BE Rounded"; src: url("fonts/BERounded.ttf") format("truetype"); font-weight: 800; font-display: swap; }
+  :root { color-scheme: dark; --bg: #0b1f2b; --panel: #112d3d; --line: #1d4558; --text: #eaf6fb; --muted: #a9c6d4; --blue: #2cc7f2;
+          --main: #0a9ed8; --deep: #0070a8; --drop: #061620; --round: "BE Rounded", ui-rounded, system-ui, sans-serif; }
   * { box-sizing: border-box; }
-  body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse at top, #1c3023 0%, var(--bg) 60%); color: var(--text);
+  body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse at top, #123a50 0%, var(--bg) 60%); color: var(--text);
          font: 16px/1.5 "Noto Sans", sans-serif; display: grid; place-items: center; padding: 32px 20px; }
   main { width: 100%; max-width: 560px; text-align: center; }
-  .logo { width: 96px; height: 96px; }
-  h1 { margin: 8px 0 4px; font-size: 32px; }
-  h2 { margin: 0; font-size: 22px; }
-  h3 { margin: 22px 0 8px; font-size: 17px; text-align: left; }
+  h1, h2, h3, .button, .systems a, .eyebrow { font-family: var(--round); font-weight: 800; }
+  h1, h2 { text-shadow: 0 4px 0 var(--deep); }
+  .brand { display: inline-flex; align-items: center; gap: 10px; }
+  .brand img { height: 64px; width: auto; }
+  h1 { margin: 14px 0 4px; font-size: 40px; line-height: 1.1; }
+  h2 { margin: 0; font-size: 24px; line-height: 1.2; }
   p { color: var(--muted); margin: 0 0 20px; }
-  .app { text-align: left; background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: 18px; margin: 18px 0; }
+  .app, .platform { text-align: left; background: var(--panel); border: 2px solid var(--line); border-radius: 24px; box-shadow: 0 7px 0 var(--drop);
+                    padding: 20px; margin: 22px 0; }
   .app header { display: flex; gap: 16px; align-items: center; }
   .app header img { width: 64px; height: 64px; border-radius: 15px; flex: none; }
+  .app header h2 img.wordmark { width: auto; height: 52px; border-radius: 0; margin: -6px 0 2px -4px; transform: rotate(-2deg); display: block; }
   .app header p { margin: 2px 0 0; font-size: 14px; }
-  .button { display: block; background: var(--green); color: #0d2015; border-radius: 14px; padding: 14px 20px; margin: 16px 0 12px;
-            font-weight: 650; text-decoration: none; text-align: center; }
-  .button.secondary { background: transparent; color: var(--text); border: 1px solid var(--line); margin: 10px 0; }
-  .systems { display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); gap: 8px; }
-  .systems a { display: block; border: 1px solid var(--line); border-radius: 12px; padding: 10px 6px; color: var(--text); text-decoration: none;
-               text-align: center; font-size: 14px; font-weight: 600; line-height: 1.3; }
-  .systems a small { display: block; color: var(--muted); font-weight: 400; font-size: 12px; }
-  .systems a:hover, .systems a.here { border-color: var(--green); }
-  .extra { display: block; font-size: 13px; margin-top: 12px; }
-  .help { text-align: left; margin-top: 28px; }
-  .help h2 { font-size: 20px; }
+  .button { display: flex; align-items: center; justify-content: center; gap: 10px; background: var(--main); color: #fff; border: 2px solid var(--main);
+            border-radius: 999px; box-shadow: 0 5px 0 var(--deep); padding: 13px 22px; margin: 18px 0 16px; font-size: 16px; line-height: 1.3;
+            text-decoration: none; text-align: center; transition: transform .08s, box-shadow .08s, background .15s; }
+  .button[hidden] { display: none; }
+  .button:hover { background: #18aee8; border-color: #18aee8; }
+  .button:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--deep); }
+  .button[data-primary]::before { content: ""; width: 20px; height: 20px; flex: none; background: currentColor;
+            -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 -960 960 960%22%3E%3Cpath d=%22M440-800v487L216-537l-56 57 320 320 320-320-56-57-224 224v-487h-80Z%22/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 -960 960 960%22%3E%3Cpath d=%22M440-800v487L216-537l-56 57 320 320 320-320-56-57-224 224v-487h-80Z%22/%3E%3C/svg%3E") center / contain no-repeat; }
+  .button.secondary { background: var(--bg); color: var(--text); border-color: var(--line); box-shadow: 0 5px 0 var(--drop); margin: 12px 0; }
+  .button.secondary:hover { background: #163a4e; }
+  .button.secondary:active { box-shadow: 0 1px 0 var(--drop); }
+  .systems { display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); gap: 10px; }
+  .systems a { display: block; background: var(--bg); border: 2px solid var(--line); border-radius: 16px; padding: 10px 6px; color: var(--text);
+               text-decoration: none; text-align: center; font-size: 14px; line-height: 1.3; }
+  .systems a small { display: block; color: var(--muted); font: 400 12px/1.4 "Noto Sans", sans-serif; }
+  .systems a:hover, .systems a.here { border-color: var(--blue); }
+  .extra { display: block; font-size: 13px; margin-top: 14px; }
+  .eyebrow { margin: 40px 0 0; color: var(--blue); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
+  .platform h2 { font-size: 22px; }
   .note { font-size: 13px; text-align: left; margin: 8px 4px 0; }
-  code { display: block; margin-top: 12px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; color: var(--muted);
+  code { display: block; margin-top: 12px; padding: 12px; background: var(--bg); border: 2px solid var(--line); border-radius: 14px; color: var(--muted);
          font: 13px ui-monospace, SFMono-Regular, Consolas, monospace; word-break: break-all; user-select: all; }
   footer { margin-top: 28px; font-size: 13px; color: var(--muted); }
-  a { color: var(--green); }
+  a { color: var(--blue); }
+  a:hover { color: #8fdcf6; }
 </style>
 </head>
 <body>
 <main>
-  <img class="logo" src="images/logo.svg" alt="5x1">
-  <h1>5x1 apps</h1>
-  <p>Apps for revived Jibo robots.</p>
+  <a class="brand" href="https://5x1.com"><img src="images/logo.svg" alt="" width="64" height="64"><img src="images/5x1-sticker.png" alt="5x1" width="110" height="64"></a>
+  <h1>Apps</h1>
+  <p>Apps for revived Jibo robots, for your phone and your computer.</p>
 
   <section class="app" id="beep">
     <header>
       <img src="images/beep-icon.png" alt="">
       <div>
-        <h2>BEep</h2>
+        <h2><img class="wordmark" src="images/beep-wordmark.png" alt="BEep" width="119" height="52"></h2>
         <p>Your Jibo, in your pocket and on your computer. Finds Jibo on your Wi-Fi and opens BEacon.</p>
       </div>
     </header>
@@ -83,20 +98,24 @@
     </div>
   </section>
 
-  <section class="help">
-    <h2>Installing</h2>
-    <h3 id="help-ios">iPhone and iPad</h3>
+  <p class="eyebrow">Installing</p>
+  <section class="platform" id="apple">
+    <h2 id="help-ios">iPhone and iPad</h2>
     <a class="button secondary" href="altstore://source?url=https://apps.5x1.com/source.json">Add to AltStore</a>
     <a class="button secondary" href="sidestore://source?url=https://apps.5x1.com/source.json">Add to SideStore</a>
     <p class="note">The 5x1 source has both apps, and AltStore or SideStore keeps them up to date. A downloaded .ipa needs one of them (or another sideloading tool) to install. Source address:</p>
     <code>https://apps.5x1.com/source.json</code>
+  </section>
 
-    <h3 id="help-android">Android</h3>
+  <section class="platform" id="android">
+    <h2 id="help-android">Android</h2>
     <a class="button secondary" href="fdroidrepos://apps.5x1.com/fdroid/repo?fingerprint=6972056445AEC814CFBD42234FB369106DBEBEC161E8C55358D1089AFAD6D099">Add to F-Droid</a>
     <p class="note">With F-Droid, BEep, BEep BETA and Revive-A-Maker update by themselves. Or open a downloaded .apk to install it; Android asks once to allow installs from your browser. If the button doesn't open F-Droid, add this repository in F-Droid's settings:</p>
     <code>https://apps.5x1.com/fdroid/repo?fingerprint=6972056445AEC814CFBD42234FB369106DBEBEC161E8C55358D1089AFAD6D099</code>
+  </section>
 
-    <h3 id="help-computer">Windows, Mac and Linux</h3>
+  <section class="platform" id="computer">
+    <h2 id="help-computer">Windows, Mac and Linux</h2>
     <p class="note">Windows: no install needed, just open the .exe. If SmartScreen warns, choose More info, then Run anyway.</p>
     <p class="note">Mac (Intel and Apple Silicon): unzip, move the app to Applications, then right-click it and choose Open the first time.</p>
     <p class="note">Linux: make the .AppImage executable (right-click, Properties, or <span style="white-space:nowrap">chmod +x</span>) and open it.</p>
@@ -105,7 +124,9 @@
   <footer>Made by <a href="https://5x1.com">5x1</a></footer>
 </main>
 <script>
-  // Each app: a download per system, and a big green button for the system this visitor is on.
+  // Android visitors see the Android section first.
+  if (/Android/i.test(navigator.userAgent)) { const apple = document.getElementById('apple'); apple.parentNode.insertBefore(document.getElementById('android'), apple); }
+  // Each app: a download per system, and a big blue button for the system this visitor is on.
   const ALTSTORE = 'altstore://source?url=https://apps.5x1.com/source.json';
   const FDROID = 'fdroidrepos://apps.5x1.com/fdroid/repo?fingerprint=6972056445AEC814CFBD42234FB369106DBEBEC161E8C55358D1089AFAD6D099';
   const NAMES = { ios: 'iPhone', android: 'Android', windows: 'Windows', mac: 'Mac', linux: 'Linux' };
